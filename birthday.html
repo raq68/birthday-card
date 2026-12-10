@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday Fireworks</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+<style>
+  :root { color-scheme: dark; --sky:#0b1033; --text:#fff4d6; --glow:#ff5fa2; }
+  html, body { margin:0; height:100%; overflow:hidden; background:var(--sky); }
+  canvas { position:fixed; inset:0; width:100%; height:100%; touch-action:manipulation; cursor:pointer; }
+  main { position:relative; height:100%; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:0 24px; box-sizing:border-box; pointer-events:none; color:var(--text); }
+  h1 { font:400 clamp(3rem,13vw,7rem)/1.35 Pacifico, cursive; margin:0; text-shadow:0 0 24px var(--glow); }
+  p { font:1.15rem/1.6 system-ui, sans-serif; max-width:30ch; }
+  small { font:.9rem system-ui, sans-serif; opacity:.7; margin-top:24px; }
+</style>
+</head>
+<body>
+<canvas id="sky" aria-label="Fireworks. Tap to launch more."></canvas>
+<main>
+  <h1>Happy Birthday mummy!</h1>
+  <p>May your birthday be full of joy, good health, and dreams that come true</br>love from raquel </br></p><!doctype html>
+  <html lang="en">
+    <head>
+      <title>Title</title>
+      <!-- Required meta tags -->
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  
+      <!-- Bootstrap CSS -->
+      <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+    </head>
+    <body>
+        
+      <!-- Optional JavaScript -->
+      <!-- jQuery first, then Popper.js, then Bootstrap JS -->
+      <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
+      <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+    </body>
+  </html>. 🎂</p>
+  <small>Tap anywhere for more fireworks</small>
+</main>
+<script>
+const c = document.getElementById('sky'), x = c.getContext('2d');
+let w, h, rockets = [], sparks = [];
+
+function resize() {
+  const d = window.devicePixelRatio || 1;
+  w = innerWidth; h = innerHeight;
+  c.width = w * d; c.height = h * d;
+  x.setTransform(d, 0, 0, d, 0, 0);
+}
+addEventListener('resize', resize);
+resize();
+
+function launch(tx = w * (.1 + Math.random() * .8), ty = h * (.1 + Math.random() * .4)) {
+  rockets.push({ x: tx, y: h, ty, hue: Math.random() * 360 });
+}
+
+function explode(r) {
+  for (let i = 0; i < 90; i++) {
+    const a = Math.random() * Math.PI * 2, s = Math.random() * 5 + 1;
+    sparks.push({ x: r.x, y: r.y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, hue: r.hue + Math.random() * 30 });
+  }
+}
+
+function dot(px, py, size, color) {
+  x.fillStyle = color;
+  x.beginPath();
+  x.arc(px, py, size, 0, Math.PI * 2);
+  x.fill();
+}
+
+function frame() {
+  x.fillStyle = 'rgba(11,16,51,0.22)';  // leaves glowing trails
+  x.fillRect(0, 0, w, h);
+  rockets = rockets.filter(r => {
+    r.y -= Math.max(4, (r.y - r.ty) * .05);
+    dot(r.x, r.y, 2.5, `hsl(${r.hue},100%,80%)`);
+    if (r.y > r.ty) return true;
+    explode(r);
+    return false;
+  });
+  sparks = sparks.filter(p => {
+    p.vx *= .97; p.vy = p.vy * .97 + .05;
+    p.x += p.vx; p.y += p.vy; p.life -= .012;
+    if (p.life <= 0) return false;
+    dot(p.x, p.y, 2, `hsla(${p.hue},100%,65%,${p.life})`);
+    return true;
+  });
+  requestAnimationFrame(frame);
+}
+
+c.addEventListener('pointerdown', e => launch(e.clientX, e.clientY));
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+setInterval(launch, calm ? 2500 : 700);
+launch(); launch();
+frame();
+</script>
+</body>
+</html>
